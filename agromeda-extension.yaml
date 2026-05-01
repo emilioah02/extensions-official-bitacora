@@ -1,0 +1,24 @@
+schema_version: "1.0"
+name: bitacora
+version: 1.0.0
+publisher: agromeda
+display_name: { es: Bitácora, en: Journal }
+description:
+  es: Bitácora libre por parcela y por organización. Notas, decisiones, lecciones, siembra de conocimiento.
+  en: Free-form journal per parcel and per organization. Notes, decisions, lessons, knowledge seeding.
+license: Proprietary
+repository_url: https://github.com/Agromeda/extensions-official-bitacora
+categories: [knowledge, reporting]
+applies_to:
+  systems: ["*"]
+min_app_version: "2.0.0"
+target_size_kb_max: 1024
+permissions: [read:active_parcel, read:org_members, write:activity_log, device:camera, ai_chat:context, storage:local]
+pricing: { model: free }
+contributes:
+  sidebar_entries:
+    - { id: bitacora_main, label: { es: Bitácora, en: Journal }, icon: edit_note, route: /bitacora, order: 350 }
+  screens:
+    - { id: bitacora_feed, route: /bitacora, runtime: declarative, entry: ui/feed.yaml }
+    - { id: bitacora_entry, route: /bitacora/:entryId, runtime: declarative, entry: ui/entry.yaml }
+    - { id: bitacora_compose, route: /bitacora/nueva, runtime: declarative, entry: ui/compose.yaml }
